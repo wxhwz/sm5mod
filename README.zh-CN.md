@@ -6,6 +6,14 @@
 
 ---
 
+## 实机截图
+
+| 4K 高帧率现代画质重制与高清材质 | 游戏内叠加菜单（`Insert`） |
+| :---: | :---: |
+| ![4K 实机画质截图](assets/screenshot_gameplay.jpg) | ![游戏内叠加菜单截图](assets/screenshot_menu.jpg) |
+
+---
+
 ## 支持的游戏版本
 
 - **繁体中文 PC 版**：`SM5_WIN.exe`（兼容原版 SafeDisc 加密版及脱壳版 EXE）

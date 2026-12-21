@@ -6,6 +6,14 @@ An all-in-one modern enhancement, high-FPS, remastered graphics, and *Special* c
 
 ---
 
+## Screenshots
+
+| 4K High-FPS Remastered Graphics & HD Textures | In-Game Overlay Menu (`Insert`) |
+| :---: | :---: |
+| ![4K Remastered Gameplay](assets/screenshot_gameplay.jpg) | ![In-Game Overlay Menu](assets/screenshot_menu.jpg) |
+
+---
+
 ## Supported Game Versions
 
 - **English PC**: `DW6_WIN.exe`
