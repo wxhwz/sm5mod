@@ -1,0 +1,40 @@
+# Build outputs
+build/
+dist/
+logs/
+*.o
+*.d
+*.dll
+*.exe
+*.obj
+*.pdb
+*.exp
+*.lib
+*.log
+*.prev.log
+*.dmp
+
+# Temporary audit/scratch files
+docs/_raw_vas.json
+docs/_ida_audit.json
+tmp/
+
+# Local user config & runtime-saved INI files
+config/sm5mod.ini
+config/stage_profiles.ini
+config/sm5mod.local.ini
+config/sm5mod.*.local.ini
+
+# Offline generated PortMod asset packs, movies, loose overrides & build caches
+packs/
+packs_tw/
+packs_en/
+movies_tw/
+movies_en/
+overrides/
+overrides_tw/
+overrides_en/
+work/
+__pycache__/
+*.pyc
+

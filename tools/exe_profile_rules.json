@@ -1,0 +1,232 @@
+{
+  "version": 1,
+  "description": "Portable semantic rules for tools/gen_exe_profile.py (no hardcoded target VAs)",
+  "data_rules": {
+    "vfs.dat_linkdata_paths": {
+      "kind": "linkdata_paths_table",
+      "tail_string": "sound/voice/voice.bin",
+      "head_prefix": "sound/sndcmn/sndcmn.bin"
+    },
+    "gfx.vft_skyplane_draw": {
+      "kind": "vtable_slot_by_target",
+      "target_slot": "gfx.fn_skyplane_draw",
+      "verify_prev_in_text": true
+    },
+    "gfx.dat_msaa_type_slot": {
+      "kind": "offset_from_slot",
+      "anchor_slot": "hd.dat_fmt_to_d3d_lut",
+      "offset": -16,
+      "verify_u32": 4
+    },
+    "gfx.dat_ksg_fmt_to_d3d": {
+      "kind": "offset_from_slot",
+      "anchor_slot": "hd.dat_fmt_to_d3d_lut",
+      "offset": 76,
+      "verify_next_u32": 80
+    },
+    "fps.dat_cfg_video_timebase": {
+      "kind": "offset_from_slot",
+      "anchor_slot": "fps.dat_cfg_video_base_or_ref",
+      "ref_anchor_va": "0x007B5A98",
+      "offset": 216
+    },
+    "ui.dat_mode_name_table": {
+      "kind": "ptr_table_by_head_string",
+      "head_string": "640x360 / 640x480",
+      "second_string": "800x450 / 800x600"
+    },
+    "ui.dat_name_colors": {
+      "kind": "data_exact_bytes",
+      "hex_bytes": "d0d0ffffffd0d0fff0f0d0ffe0e0e0ff000000cceaeaeaff4b4b4bff75d4d8ff"
+    },
+    "menghuo.dat_officer_name_41_ex": {
+      "kind": "ptr_array_element",
+      "table_slot": "scenario.dat_officer_names",
+      "index": 41
+    },
+    "menghuo.dat_officer_name_331_ex": {
+      "kind": "ptr_array_element",
+      "table_slot": "scenario.dat_officer_names",
+      "index": 331
+    },
+    "menghuo.dat_sp_pad_41": {
+      "kind": "offset_from_slot",
+      "anchor_slot": "menghuo.dat_base_stats_41",
+      "offset": -3,
+      "verify_hex": "000000"
+    },
+    "menghuo.dat_unlock_cond_41": {
+      "kind": "offset_from_slot",
+      "anchor_slot": "musou.dat_old_unlock_tbl",
+      "offset": 82,
+      "verify_hex": "0000"
+    },
+    "menghuo.dat_def_icon_a41": {
+      "kind": "insn_mem_disp_plus_offset",
+      "anchor_slot": "menghuo.va_def_icon_cap",
+      "max_bytes": 144,
+      "mnemonic": "movzx",
+      "nth": 0,
+      "offset": 41,
+      "verify_hex": "00"
+    },
+    "menghuo.dat_def_icon_b41": {
+      "kind": "insn_mem_disp_plus_offset",
+      "anchor_slot": "menghuo.va_def_icon_cap",
+      "max_bytes": 144,
+      "mnemonic": "movzx",
+      "nth": 1,
+      "offset": 41,
+      "verify_hex": "00"
+    },
+    "menghuo.dat_def_icon_c41": {
+      "kind": "insn_mem_disp_plus_offset",
+      "anchor_slot": "menghuo.va_def_icon_cap",
+      "max_bytes": 144,
+      "mnemonic": "movzx",
+      "nth": 2,
+      "offset": 41,
+      "verify_hex": "00"
+    }
+  },
+  "tw_only_big5_slots": [
+    "ui_save.dat_font_big5_tbl",
+    "ui_save.fn_font_find_big5",
+    "ui_save.fn_font_emit_quad52",
+    "ui_save.fn_font_emit_quad96"
+  ],
+  "abi_entry_diff_allowed": [
+    "menghuo.fn_dict_relocate_dicc"
+  ],
+  "branch_polarity_flip_allowed": [
+    "menghuo.va_wpn_name_gates[0]",
+    "menghuo.va_wpn_name_gates[1]",
+    "menghuo.va_wpn_name_gates[2]",
+    "menghuo.va_wpn_name_gates[3]"
+  ],
+  "per_lang_stolen_len": {
+    "menghuo.fn_dict_relocate_dicc": { "tw": 7, "en": 8 },
+    "musou.va_camsel_desc_clr": { "tw": 21, "en": 23 }
+  },
+  "text_rules": {
+    "menghuo.va_ret_hud_nameplate": {
+      "kind": "call_return_in_func",
+      "callee_slot": "menghuo.fn_draw_select_icon",
+      "nth": 0
+    },
+    "menghuo.fn_dict_relocate_dicc": {
+      "kind": "dict_relocate_dicc"
+    },
+    "gallery.va_bgm_imms[3]": {
+      "kind": "bgm_ctor_init_40"
+    },
+    "scenario.va_fac_sentinels[2]": {
+      "kind": "optional_in_func_pattern",
+      "mnemonic": "lea",
+      "disp": -14
+    },
+    "scenario.va_loading_mes_sites[0]": {
+      "kind": "optional_in_func_pattern",
+      "mnemonic": "cmp",
+      "disp": 40,
+      "imm": 91
+    },
+    "scenario.va_loading_mes_sites[1]": {
+      "kind": "optional_in_func_pattern",
+      "mnemonic": "mov",
+      "disp": 364
+    },
+    "gfx.va_b82_rel[4]": {
+      "kind": "eh_funclet_nth_hit",
+      "funclet_aob_hex": "68????????68bc02000068740500008b450483c04850e8????????c368????????68c800000068c00000008b45040578e90e0050e8????????c3",
+      "expected_total_hits": 2,
+      "hit_index": 1,
+      "offset_in_match": 22
+    },
+    "gfx.va_b82_rel[5]": {
+      "kind": "eh_funclet_nth_hit",
+      "funclet_aob_hex": "68????????68bc02000068740500008b450483c04850e8????????c368????????68c800000068c00000008b45040578e90e0050e8????????c3",
+      "expected_total_hits": 2,
+      "hit_index": 1,
+      "offset_in_match": 52
+    },
+    "gfx.va_b82_rel[6]": {
+      "kind": "eh_funclet_nth_hit",
+      "funclet_aob_hex": "68????????68bc02000068740500008b450483c04850e8????????c368????????68c800000068c00000008b45040578e90e0050e8????????c3",
+      "expected_total_hits": 2,
+      "hit_index": 0,
+      "offset_in_match": 22
+    },
+    "gfx.va_b82_rel[7]": {
+      "kind": "eh_funclet_nth_hit",
+      "funclet_aob_hex": "68????????68bc02000068740500008b450483c04850e8????????c368????????68c800000068c00000008b45040578e90e0050e8????????c3",
+      "expected_total_hits": 2,
+      "hit_index": 0,
+      "offset_in_match": 52
+    },
+    "ui.va_opt_commit_no": {
+      "kind": "aob_unique",
+      "aob_hex": "5f5e5d5b8be55dc38b4424146a0050",
+      "center_off": 8
+    },
+    "gfx.va_dlss_endscene_call": {
+      "kind": "aob_unique",
+      "aob_hex": "e8????????8b4c24??64890d00000000595f5e5d5b83c4??c20400",
+      "center_off": 0,
+      "verify_callee_matches_ref": true
+    }
+  },
+  "uc_sites_ref": {
+    "imm150_excluded": {
+      "0x00414AE5": "EXCL_CONST: crowd zoom density clamp 150",
+      "0x00414AF9": "EXCL_CONST: crowd zoom density clamp 150",
+      "0x00432350": "EXCL_CONST: difficulty_scale_table[3]=150",
+      "0x00451440": "EXCL_CONST: byte timer value_30=150 frames",
+      "0x0045694C": "EXCL_CONST: polar jitter radius 150 world units",
+      "0x00475C59": "EXCL_CONST: byte timer value_30=150 frames",
+      "0x00492CA1": "EXCL_CONST: terrain detail radius 150 (B60)",
+      "0x00492FDF": "EXCL_CONST: terrain detail radius 150 (B60)",
+      "0x005198A5": "EXCL_CONST: derived action_id=150",
+      "0x0052D906": "EXCL_CONST: gauge weight table entry=150",
+      "0x00532BF1": "EXCL_CONST: byte timer +0x30=150 frames",
+      "0x00532CD8": "EXCL_CONST: byte timer +0x30=150 frames",
+      "0x0053D0EA": "EXCL_CONST: script cond opcode 150",
+      "0x0054037E": "EXCL_CONST: script cmd opcode 150",
+      "0x00563001": "EXCL_CONST: alpha fade distance 150..180",
+      "0x0059CA96": "EXCL_CONST: async IO stop retry loop 150",
+      "0x0059CAE9": "EXCL_CONST: async IO stop retry loop 150",
+      "0x0059CDF7": "EXCL_CONST: stream stop retry loop 150",
+      "0x0059CF04": "EXCL_CONST: stream pause retry loop 150",
+      "0x005A971A": "EXCL_CONST: UI sprite layout coord 150",
+      "0x005DE562": "EXCL_CONST: UI list layout 150",
+      "0x0060F2EF": "EXCL_CONST: score multiplier weight_table[3]=150",
+      "0x0061E4E6": "EXCL_CONST: DirectSound buffer 150ms",
+      "0x004F5DD3": "EXCL_MIDSAVE: a_officers[150] fixed disk struct",
+      "0x004F5EB1": "EXCL_MIDSAVE: a_officers[150] fixed disk struct",
+      "0x004F5F7D": "EXCL_MIDSAVE: a_officers[150] fixed disk struct",
+      "0x006CBE18": "EXCL_MIDSAVE: a_officers[150] EH unwind",
+      "0x00528D55": "EXCL_MIDSAVE: 150x28B fixed disk subofficer snapshot",
+      "0x0053092F": "EXCL_MIDSAVE: TableSet+72950 fixed 150x28B MidSave restore",
+      "0x0053097E": "EXCL_MIDSAVE: TableSet+72950 fixed 150x28B MidSave restore",
+      "0x0056394F": "EXCL_HUD_CAP: a_rows[150] sequential HP bars",
+      "0x00563B84": "EXCL_HUD_CAP: a_rows[150] sequential HP bars",
+      "0x00563BCD": "EXCL_HUD_CAP: a_rows[150] sequential HP bars",
+      "0x00563C46": "EXCL_HUD_CAP: n_row < 150 safe clamp",
+      "0x006CB835": "EXCL_HUD_CAP: a_rows[150] EH unwind"
+    },
+    "imm150_semantic_exclusions": [
+      {
+        "name": "ui_glyph_array_vec_ctor_dtor_eh",
+        "reason": "EXCL_UI_GLYPH: non-CJK UI glyph/sprite array (600 in TW -> 150 in EN), stride 0x34 at +0x5b6c",
+        "aob_at_va": "68 96 00 00 00 6A 34",
+        "must_contain_hex_within_20": "6C 5B 00 00"
+      },
+      {
+        "name": "ui_glyph_array_color_init",
+        "reason": "EXCL_UI_GLYPH: non-CJK UI glyph/sprite color init loop (600 in TW -> 150 in EN), +0x5b70 / 0x11000000",
+        "aob_at_va": "B9 96 00 00 00",
+        "must_contain_hex_within_24": "00 00 00 11"
+      }
+    ]
+  }
+}
