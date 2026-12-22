@@ -1,0 +1,16 @@
+# SM5MOD PortMod Asset Builder - Required Python Dependencies (Python 3.9+)
+#
+# Install with:
+#   pip install -r tools/port_assets/requirements.txt
+#
+# Note:
+#   - scipy and opencv-python-headless are required for Stage 27 (Jieting)
+#     terrain, water-channel, and placement geometry reconstruction.
+#   - Optional GPU AI super-resolution (PyTorch + CUDA + spandrel) is NOT
+#     required; the builder automatically falls back to high-quality Lanczos
+#     when PyTorch/CUDA is unavailable or --no-ai is specified.
+
+numpy>=1.24,<3
+Pillow>=10.0
+scipy>=1.10
+opencv-python-headless>=4.8
