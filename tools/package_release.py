@@ -202,9 +202,7 @@ def collect_builder_files() -> list[tuple[Path, str]]:
 
     add_required("tools/build_portmod.bat", "_sm5mod/tools/build_portmod.bat")
     add_required("tools/port_assets/requirements.txt", "_sm5mod/tools/port_assets/requirements.txt")
-    guide_src = ROOT / "docs" / "PORTMOD_BUILD_GUIDE.md"
-    if guide_src.is_file():
-        items.append((guide_src, "_sm5mod/docs/PORTMOD_BUILD_GUIDE.md"))
+    add_required("docs/PORTMOD_BUILD_GUIDE.md", "PORTMOD_BUILD_GUIDE.md")
 
     port_assets_dir = ROOT / "tools" / "port_assets"
     py_files = sorted(
